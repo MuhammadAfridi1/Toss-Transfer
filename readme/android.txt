@@ -1,0 +1,19 @@
+TOSS TRANSFER for Android 8 or newer, 64-bit
+
+START
+  1. Copy Toss-Transfer.apk to the phone and tap it.
+  2. Allow installing from this source if asked.
+  3. If Play Protect warns you, choose More details, then Install anyway.
+  4. Open the app and allow storage and notifications.
+  Samsung: if it is blocked, turn off Auto Blocker while installing.
+
+SEND FILES
+  1. Open Toss Transfer on both devices, on the same Wi-Fi or hotspot.
+  2. Choose files.
+  3. Tap a device. For a group, tap more devices or use Send to all.
+  The other person presses Accept.
+
+If a device does not appear, press "Can't see a device?" in the app.
+Received files go to Download/Toss.
+
+By Muhammad Saad Afridi, github.com/MuhammadAfridi1

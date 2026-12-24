@@ -1,0 +1,19 @@
+TOSS TRANSFER for macOS 13 or newer, Intel and Apple Silicon
+
+START
+  1. Double-click Toss-Transfer-mac.zip to unpack it.
+  2. Open Terminal, type  sh  and a space.
+  3. Drag install-mac.sh into the Terminal window and press Return.
+  4. If the Mac asks for permission, choose Allow.
+  The installer clears the download warning, as the app is not registered with Apple.
+
+SEND FILES
+  1. Open Toss Transfer on both devices, on the same Wi-Fi or hotspot.
+  2. Choose files, or drop them into the window.
+  3. Tap a device. For a group, tap more devices or use Send to all.
+  The other person presses Accept.
+
+If a device does not appear, press "Can't see a device?" in the app.
+Received files go to Downloads/Toss.
+
+By Muhammad Saad Afridi, github.com/MuhammadAfridi1

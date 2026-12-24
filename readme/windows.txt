@@ -1,0 +1,17 @@
+TOSS TRANSFER for Windows 10 or 11, 64-bit
+
+START
+  Double-click "Toss Transfer.exe". Nothing is installed.
+  If Windows shows "protected your PC", choose More info, then Run anyway.
+  If it asks about network access, choose Allow.
+
+SEND FILES
+  1. Open Toss Transfer on both devices, on the same Wi-Fi or hotspot.
+  2. Choose files, or drop them into the window.
+  3. Tap a device. For a group, tap more devices or use Send to all.
+  The other person presses Accept.
+
+If a device does not appear, press "Can't see a device?" in the app.
+Received files go to Downloads/Toss.
+
+By Muhammad Saad Afridi, github.com/MuhammadAfridi1

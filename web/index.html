@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Toss Transfer</title>
+<link rel="icon" href="/icon.png">
+<style>
+:root{color-scheme:light;--ink:#1f2a37;--dim:#5d6875;--sky:#f0f6fd;--blue:#1b66c9;--ring:#2b7de9;--green:#1c7a4c;--line:#dfe5ec;--bad:#b3322a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#fff;color:var(--ink);font:15px/1.4 "Segoe UI Variable Text","Segoe UI",-apple-system,Roboto,Ubuntu,Cantarell,"Noto Sans",system-ui,sans-serif;display:flex;flex-direction:column;padding:0 24px;-webkit-tap-highlight-color:transparent}
+b{font-weight:600}small{font-size:13px;color:var(--dim)}h1,h2{margin:0;font-size:19px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}p{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.pill{border-radius:20px;padding:9px 18px;font-weight:600;font-size:14px;color:var(--blue);background:var(--sky)}
+.pill:hover{background:#e0edfb}.pill.solid{background:var(--blue);color:#fff}.pill.solid:hover{background:#1657ad}
+.text{color:var(--blue);font-weight:600;font-size:14px;padding:6px 8px;border-radius:8px}.text:hover{background:var(--sky)}
+header{height:60px;display:flex;align-items:center;gap:6px;flex:none}header h1{flex:1;margin-left:5px}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--dim)}.ib:hover{background:var(--sky)}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;display:flex;gap:24px;min-height:0}
+#files{width:36%;max-width:360px;background:var(--sky);border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:3px;border:2px solid transparent}
+body.over #files{border-color:var(--ring)}
+#files .pill{background:#fff}#files .row{margin-top:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+#thumbs{display:flex;margin-bottom:14px}
+.th{width:84px;height:84px;border-radius:16px;border:3px solid #fff;background:#d7e8fb;color:var(--blue);display:grid;place-items:center;overflow:hidden}
+.th+.th{margin-left:-26px}.th img{width:100%;height:100%;object-fit:cover}
+#to{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:safe center;min-width:0;padding:8px 0;text-align:center}
+#devs{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 14px;margin:24px 0 12px;max-width:520px}
+.d{width:138px;position:relative}
+.d>b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c{width:88px;height:88px;border-radius:50%;margin:0 auto 11px;display:grid;place-items:center;position:relative;transition:transform .15s}
+.c:not(:disabled):hover,.d.over .c{transform:scale(1.05)}
+.k0{background:#e6f1fd;color:#1b66c9}.k1{background:#e4f6ec;color:#1c7a4c}.k2{background:#fdf0e2;color:#a65a12}.k3{background:#f0ecfb;color:#6445b5}
+.ring{position:absolute;inset:-7px;fill:none;stroke-width:4;stroke-linecap:round;pointer-events:none}
+.ring .bg{stroke:#dbe8f7}.ring .fg{stroke:var(--ring);transition:stroke-dasharray .25s linear}
+.wait .c,.busy .c{opacity:1}
+.wait .ring{animation:spin 1.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.sent .ring .fg{stroke:#38a870}.bad .ring .fg{stroke:#d9695f}
+.badge{position:absolute;right:22px;top:60px;width:28px;height:28px;border-radius:50%;border:2px solid #fff;color:#fff;background:#238a57;display:grid;place-items:center}
+button.badge{background:#5d6875}
+.sent small{color:var(--green)}.busy small,.wait small{color:var(--blue)}.bad small{color:var(--bad)}
+#none{max-width:320px;margin:26px 0 14px}.radar{width:88px;height:88px;border-radius:50%;background:var(--sky);color:var(--blue);display:grid;place-items:center;margin:0 auto 18px;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #2b7de938}100%{box-shadow:0 0 0 26px #2b7de900}}
+#in{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.got{display:flex;align-items:center;gap:12px;background:#eff9f3;border-radius:16px;padding:10px 14px}
+.got .g{flex:1;min-width:0}.got b,.got small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.got.fail{background:#fdf1f0}.track{height:5px;border-radius:3px;background:#d3ebdd;margin-top:6px;overflow:hidden}.track i{display:block;height:100%;background:#38a870;width:0;transition:width .25s linear}
+footer{text-align:center;padding:14px 0 16px;flex:none}footer p{font-size:14px;color:#4b5664}footer p b{color:var(--ink)}
+footer i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#38a870;margin-right:8px}footer.off i{background:#c98a2b}
+footer small button{text-decoration:underline;padding:4px}
+dialog{border:0;border-radius:24px;padding:26px;width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 20px 60px #1f2a3740}
+dialog::backdrop{background:#1f2a3766}
+dialog h2{margin-bottom:6px}dialog p{margin:0 0 14px;color:var(--dim)}
+dialog label>span{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
+input[type=text]{font:inherit;color:inherit;width:100%;min-width:0;background:var(--sky);border:1px solid transparent;border-radius:12px;padding:10px 12px}
+.line{display:flex;gap:8px;align-items:center}.line .pill{flex:none}label.line{margin-top:16px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue);margin:0;flex:none}
+.end{display:flex;gap:10px;margin-top:22px}.end .pill{flex:1;padding:12px;border-radius:24px;font-size:15px}
+#ask{text-align:center}#ask .c{margin-bottom:16px}#ask label{justify-content:center}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;width:max-content;max-width:calc(100vw - 32px);z-index:9;border:0;margin:0;inset-block-start:auto}
+.android .pc,.mac .bt{display:none}
+@media(max-width:700px){body{padding:0 16px}main{flex-direction:column;gap:16px}#files{width:100%;max-width:none;padding:16px}.th{width:62px;height:62px}#thumbs{margin-bottom:8px}#files .row{margin-top:10px}#to{justify-content:flex-start}#devs{margin-top:20px;gap:18px 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header><img src="/icon.png" alt="" width="32" height="32"><h1>Toss Transfer</h1><button class="text" id="folder">Received files</button><button class="ib" id="settings" aria-label="Settings"></button></header>
+<main>
+  <section id="files">
+    <div id="thumbs"></div><h2 id="ftitle"></h2><small id="fsub"></small>
+    <div class="row"><button class="pill" id="pick">Choose files</button><button class="pill pc" id="pickdir">Choose folder</button><button class="text" id="clearsel" hidden>Clear</button></div>
+  </section>
+  <section id="to">
+    <h2 id="title"></h2>
+    <div id="none"><div class="radar" id="radar"></div><p>Open Toss Transfer on the other device. Both need the same Wi-Fi or hotspot.</p></div>
+    <div id="devs"></div>
+    <div class="row"><button class="pill" id="all" hidden></button><button class="text" id="help">Can't see a device?</button></div>
+  </section>
+</main>
+<section id="in" aria-live="polite"></section>
+<footer id="foot"><p><i></i><span id="vis"></span><b id="me"></b></p><small>Muhammad Saad Afridi <button id="gh">GitHub</button></small></footer>
+
+<dialog id="ask" aria-labelledby="asktitle"><div class="c k0" id="askicon"></div><h2 id="asktitle"></h2><p id="askinfo"></p>
+  <label class="line" id="trustrow"><input type="checkbox" id="trust">Always accept from this device</label>
+  <div class="end"><button class="pill" id="no">Decline</button><button class="pill solid" id="yes">Accept</button></div></dialog>
+<dialog id="helpdlg"><h2>Can't see a device?</h2><p>Check that Toss Transfer is open on both devices and that they use the same Wi-Fi or hotspot. Guest and public Wi-Fi often keep devices apart.</p>
+  <div class="row pc" style="justify-content:flex-start"><button class="pill" id="fw">Allow through firewall</button><button class="pill bt" id="pair">Pair by Bluetooth</button></div>
+  <p id="btnote" class="pc" style="margin:12px 0 0"></p>
+  <form id="add"><label><span>Connect by address</span><div class="line"><input type="text" id="addr" inputmode="decimal" placeholder="192.168.1.20" autocomplete="off"><button class="pill">Connect</button></div></label></form>
+  <p style="margin-top:8px"><small>The address is shown in Settings on the other device.</small></p>
+  <div class="end"><button class="pill solid" data-close>Done</button></div></dialog>
+<dialog id="setdlg"><form id="setform"><h2>Settings</h2>
+  <label><span>Name others see</span><input type="text" id="sname" maxlength="60"></label>
+  <label class="pc"><span>Save received files in</span><div class="line"><input type="text" id="sdir"><button type="button" class="pill" id="browse">Browse</button></div></label>
+  <label class="line"><input type="checkbox" id="sauto">Accept all files without asking</label>
+  <div id="trusted"></div>
+  <p style="margin:18px 0 0"><small id="info"></small></p>
+  <div class="end"><button type="button" class="pill" data-close>Cancel</button><button class="pill solid">Save</button></div></form></dialog>
+<dialog id="toast" role="alert"></dialog>
+<input type="file" id="ffiles" multiple hidden><input type="file" id="fdir" webkitdirectory hidden>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),KEY=new URLSearchParams(location.search).get("k")||"";
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const ICON={pc:'<path d="M5 5.5h14a1 1 0 0 1 1 1V16H4V6.5a1 1 0 0 1 1-1zM2 19h20"/>',ph:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M7 7l10 10M17 7L7 17"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',file:'<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>',
+  set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',find:'<path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a5.6 5.6 0 0 1 8 0M12 19h.01M2 9.5a14.5 14.5 0 0 1 20 0"/>'};
+const svg=(cls,box,body,s)=>{const t=el("template");t.innerHTML=`<svg class="${cls}" viewBox="0 0 ${box} ${box}" aria-hidden="true"${s?` width="${s}" height="${s}"`:""}>${body}</svg>`;return t.content.firstChild};
+const icon=(n,s=30)=>svg("i",24,ICON[n],s);
+const size=n=>{const u=["B","KB","MB","GB","TB"];let i=0;while(n>=1000&&i<4){n/=1000;i++}return(i&&n<100?n.toFixed(1).replace(".0",""):Math.round(n))+" "+u[i]};
+const left=s=>s<60?Math.ceil(s)+" sec left":s<3600?Math.ceil(s/60)+" min left":(s/3600).toFixed(1)+" h left";
+const base=n=>n.split("/")[0],what=(name,n)=>n>1?`${base(name)} and ${(n-1).toLocaleString()} more`:base(name);
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.close();t.show();clearTimeout(toastT);toastT=setTimeout(()=>t.close(),5000)}
+async function api(path,body,method="POST"){
+  const r=await fetch("/api/"+path,{method,headers:{"X-Toss-Key":KEY},body:body===undefined?undefined:body instanceof Blob?body:JSON.stringify(body)});
+  if(!r.ok){const m=(await r.text()).trim();throw Error(m?m[0].toUpperCase()+m.slice(1)+".":"Something went wrong.")}
+  return r.status===200&&(r.headers.get("Content-Type")||"").includes("json")?r.json():null}
+const act=(p,b)=>api(p,b).catch(e=>toast(e.message));
+
+// ---- choosing files ----
+let S=null,picked=[],afterPick=null,urls=[];      // picked: [{file,name}]
+const sent=new Map();                             // device id -> transfer id for the chosen files
+function setPicked(list){
+  picked=list;const n=list.length;
+  for(const [d,id] of sent)if(!live(id))sent.delete(d);
+  urls.forEach(URL.revokeObjectURL);urls=[];
+  const pics=list.filter(f=>/^image\/(png|jpe?g|gif|webp|avif|bmp)$/.test(f.file.type)&&f.file.size<3e7).slice(0,3);
+  const show=n?(pics.length?pics:list.slice(0,1)):[null];
+  $("thumbs").replaceChildren(...show.map(f=>{const t=el("div","th");
+    if(pics.includes(f)){const i=el("img"),u=URL.createObjectURL(f.file);urls.push(u);i.alt="";i.onerror=()=>i.replaceWith(icon("file"));i.src=u;t.append(i)}
+    else t.append(icon(f?"file":"up",34));return t}));
+  const kind=k=>list.every(f=>f.file.type.startsWith(k+"/"));
+  $("ftitle").textContent=!n?"Choose what to send":n===1?list[0].name:`${n.toLocaleString()} ${kind("image")?"photos":kind("video")?"videos":"files"}`;
+  $("fsub").textContent=n?size(list.reduce((s,f)=>s+f.file.size,0)):window.Android?"Photos, videos, documents, anything":"or drop files here";
+  $("pick").textContent=n?"Add files":"Choose files";$("clearsel").hidden=!n;render()}
+const wrap=fs=>[...fs].map(f=>({file:f,name:f.webkitRelativePath||f.name}));
+for(const i of [$("ffiles"),$("fdir")]){i.onchange=()=>{const l=wrap(i.files);i.value="";if(l.length)gotFiles(l)};i.oncancel=()=>afterPick=null}
+function gotFiles(l,to=afterPick){afterPick=null;setPicked(picked.concat(l));if(to)send(to)}
+$("pick").onclick=()=>{afterPick=null;$("ffiles").click()};
+$("pickdir").onclick=()=>{afterPick=null;$("fdir").click()};
+$("clearsel").onclick=()=>setPicked([]);
+async function dropped(dt){
+  const items=[...dt.items].filter(i=>i.kind==="file").map(i=>i.webkitGetAsEntry()||i.getAsFile()),out=[];
+  async function walk(e){
+    if(e instanceof File)out.push({file:e,name:e.name});
+    else if(e.isFile){const f=await new Promise((ok,no)=>e.file(ok,no));out.push({file:f,name:e.fullPath.slice(1)})}
+    else{const rd=e.createReader();for(;;){const l=await new Promise((ok,no)=>rd.readEntries(ok,no));if(!l.length)break;for(const c of l)await walk(c)}}}
+  try{for(const i of items)if(i)await walk(i)}catch{toast("Some of those files could not be read.")}
+  if(!out.length)toast("There are no files in there.");
+  return out}
+const hasFiles=e=>[...e.dataTransfer.types].includes("Files");let overT;
+const unover=()=>{document.body.classList.remove("over");document.querySelectorAll(".d.over").forEach(x=>x.classList.remove("over"))};
+addEventListener("dragover",e=>{e.preventDefault();if(!hasFiles(e)){e.dataTransfer.dropEffect="none";return}
+  const d=e.target.closest?.(".d");unover();d?d.classList.add("over"):document.body.classList.add("over");clearTimeout(overT);overT=setTimeout(unover,200)});
+addEventListener("drop",async e=>{e.preventDefault();unover();if(!hasFiles(e))return;const id=e.target.closest?.(".d")?.dataset.id;
+  const l=await dropped(e.dataTransfer);if(l.length)gotFiles(l,id)});
+
+// ---- sending ----
+const OVER=new Set(["done","failed","declined","canceled"]);
+const find=id=>S?.transfers.find(t=>t.id===id),live=id=>{const t=find(id);return outbox.has(id)||!!t&&!OVER.has(t.status)};
+const outbox=new Map(),busy=new Set();            // files per transfer; devices being asked
+let slots=4;const queue=[];                       // leaves browser connections free for control calls
+const acquire=()=>slots>0?(slots--,Promise.resolve()):new Promise(r=>queue.push(r));
+const release=()=>{const n=queue.shift();n?n():slots++};
+async function send(device){
+  if(busy.has(device)||live(sent.get(device)))return;
+  busy.add(device);const list=picked;
+  try{const {id}=await api("send",{device,files:list.map(f=>({name:f.name,size:f.file.size}))});
+    outbox.set(id,{list,started:false});sent.set(device,id)}
+  catch(e){toast(e.message)}finally{busy.delete(device);render()}}
+async function pump(id,job,bt){
+  let next=0,ok=true;
+  const work=async()=>{while(ok&&next<job.list.length){const i=next++;await acquire();
+    try{if(ok)await api(`send/${id}/${i}`,job.list[i].file,"PUT")}
+    catch(e){if(ok){ok=false;if(e instanceof TypeError)api(`transfer/${id}/fail`).catch(()=>{})}}
+    finally{release()}}};
+  await Promise.all(Array.from({length:bt||outbox.size>1?1:3},work));outbox.delete(id)}
+function tap(id){if(picked.length)send(id);else{afterPick=id;$("ffiles").click()}}
+
+// ---- drawing ----
+const rows=new Map(),ins=new Map(),last=new Map(),speed=new Map(),hidden=new Set();let first=true,asking=null;
+function eta(t){                                  // smoothed time remaining
+  const now=performance.now();let v=speed.get(t.id);if(!v)speed.set(t.id,v={at:now,done:t.done,rate:0});
+  if(now-v.at>=900){const r=(t.done-v.done)*1000/(now-v.at);v.rate=v.rate?v.rate*.6+r*.4:r;v.at=now;v.done=t.done}
+  return v.rate>1&&t.total>t.done?left((t.total-t.done)/v.rate):""}
+const pct=t=>t.total?Math.min(100,Math.floor(t.done/t.total*100)):0;
+const isPhone=d=>d.os==="Android"||d.os==="Phone";
+const kindOf=d=>d.kind==="bluetooth"?"Bluetooth":({Windows:"Windows",Linux:"Linux",macOS:"Mac",Android:"Android"}[d.os]||"");
+const colour=id=>"k"+[...id].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)%4;
+function makeDevice(d){
+  const e=el("div","d"),c=el("button","c "+colour(d.id)),name=el("b"),sub=el("small");e.dataset.id=d.id;c.type="button";c.onclick=()=>tap(d.id);
+  const ring=svg("ring",100,'<circle class="bg" cx="50" cy="50" r="47"/><circle class="fg" cx="50" cy="50" r="47" transform="rotate(-90 50 50)"/>');
+  const ok=el("span","badge"),stop=el("button","badge");ok.append(icon("ok",16));stop.append(icon("x",16));stop.type="button";
+  stop.onclick=()=>act(`transfer/${sent.get(d.id)}/cancel`);
+  c.append(ring,icon(isPhone(d)?"ph":"pc",32));e.append(c,ok,stop,name,sub);return{e,c,name,sub,ring,ok,stop}}
+function drawDevice(r,d){
+  const id=sent.get(d.id),t=find(id),st=t?.status||(id&&outbox.has(id)||busy.has(d.id)?"waiting":"");
+  const cls={waiting:"wait",active:"busy",done:"sent",failed:"bad",declined:"bad"}[st]||"";
+  r.e.className="d "+cls+(r.e.classList.contains("over")?" over":"");
+  r.name.textContent=r.name.title=d.name;
+  const p=st==="active"?pct(t):st==="waiting"?25:100;
+  r.ring.style.display=cls?"":"none";r.ring.querySelector(".fg").style.strokeDasharray=`${p*2.953} 300`;
+  r.ok.hidden=st!=="done";r.stop.hidden=!(t&&(st==="waiting"||st==="active"));r.stop.setAttribute("aria-label","Stop sending to "+d.name);
+  const s=st==="active"?`${p}%${(x=>x?", "+x:"")(eta(t))}`:{waiting:"Waiting for OK",done:"Sent",failed:"Failed, tap to retry",declined:"Declined"}[st]||(d.online?kindOf(d):"Offline");
+  if(r.sub.textContent!==s)r.sub.textContent=s;
+  r.c.disabled=!d.online||st==="waiting"||st==="active";r.c.setAttribute("aria-label",`Send to ${d.name}. ${s}`)}
+function sync(map,box,list,make,draw){            // keeps existing elements so taps are never lost
+  const seen=new Set();let prev=null;
+  for(const x of list){seen.add(x.id);let r=map.get(x.id);if(!r){r=make(x);map.set(x.id,r)}
+    const at=prev?prev.nextSibling:box.firstChild;if(at!==r.e)box.insertBefore(r.e,at);prev=r.e;draw(r,x)}
+  for(const [id,r] of map)if(!seen.has(id)){r.e.remove();map.delete(id)}}
+function makeIn(t){
+  const e=el("div","got"),g=el("div","g"),name=el("b"),info=el("small"),track=el("div","track"),fill=el("i"),go=el("button","text"),x=el("button","ib");
+  track.append(fill);g.append(name,info,track);x.append(icon("x",20));x.setAttribute("aria-label","Hide");x.onclick=()=>{hidden.add(t.id);render()};
+  go.onclick=()=>OVER.has(find(t.id)?.status)?openFolder():act(`transfer/${t.id}/cancel`);e.append(g,go,x);return{e,name,info,track,fill,go,x}}
+function drawIn(r,t){
+  const on=t.status==="active",ok=t.status==="done";r.e.classList.toggle("fail",!on&&!ok);r.name.textContent=what(t.name,t.count);
+  const rest=on?eta(t):"";
+  r.info.textContent=on?`From ${t.peer}, ${t.total?pct(t)+"%":size(t.done)}${rest?", "+rest:""}`:ok?`Received from ${t.peer}, ${size(t.done)}`:t.status==="canceled"?`Stopped, from ${t.peer}`:`Failed, from ${t.peer}: ${t.err}`;
+  r.track.hidden=!on;r.fill.style.width=pct(t)+"%";r.go.textContent=on?"Stop":"Open folder";r.go.hidden=!on&&!ok;r.x.hidden=on}
+let dead=false;
+function render(){
+  if(!S||dead)return;
+  document.body.classList.toggle("android",S.os==="Android");document.body.classList.toggle("mac",S.os==="macOS");
+  $("foot").classList.toggle("off",!S.ips.length);$("vis").textContent=S.ips.length?"Others can see you as ":"Not connected to Wi-Fi";$("me").textContent=S.ips.length?S.name:"";
+  for(const t of S.transfers){
+    const was=last.get(t.id);last.set(t.id,t.status);
+    if(t.status===was)continue;
+    if(t.dir==="out"&&t.status==="failed"&&was)toast(`${t.peer}: ${t.err}.`);
+    if(!first&&t.dir==="in"&&(t.status==="asking"||t.status==="active"&&!was))alertUser(t.peer,"Is sending you "+what(t.name,t.count));
+    const job=outbox.get(t.id);if(job&&!job.started&&OVER.has(t.status))outbox.delete(t.id)}
+  for(const [id,job] of outbox){const t=find(id);if(t?.status==="active"&&!job.started){job.started=true;pump(id,job,t.via==="bluetooth")}}
+  first=false;
+  sync(rows,$("devs"),S.devices,makeDevice,drawDevice);
+  const n=S.devices.length;$("none").hidden=n>0;$("title").textContent=!n?"Looking for devices":picked.length?"Tap a device to send":"Nearby devices";
+  const open=S.devices.filter(d=>d.online&&d.kind==="wifi"&&!sent.has(d.id));
+  $("all").hidden=!picked.length||open.length<2;$("all").textContent=`Send to all ${open.length}`;
+  sync(ins,$("in"),S.transfers.filter(t=>t.dir==="in"&&t.status!=="asking"&&t.status!=="declined"&&!hidden.has(t.id)).slice(0,3),makeIn,drawIn);
+  drawAsk()}
+function drawAsk(){
+  const asks=S.transfers.filter(t=>t.status==="asking"),t=asks.at(-1);   // oldest first
+  document.title=asks.length?"Incoming files - Toss Transfer":"Toss Transfer";
+  if((t?.id||null)===asking)return;
+  asking=t?.id||null;if(!t){$("ask").close();return}
+  const d=S.devices.find(d=>d.name===t.peer);$("askicon").replaceChildren(icon(d&&isPhone(d)?"ph":"pc",32));
+  $("asktitle").textContent=`${t.peer} wants to send you ${t.count===1?"a file":t.count.toLocaleString()+" files"}`;
+  $("askinfo").textContent=`${what(t.name,t.count)}${t.total?", "+size(t.total):""}`;
+  $("trust").checked=false;$("trustrow").hidden=t.via!=="wifi";
+  for(const b of [$("yes"),$("no")]){b.disabled=true;setTimeout(()=>b.disabled=false,400)}   // no accidental taps
+  for(const x of [$("helpdlg"),$("setdlg")])x.close();
+  if(!$("ask").open)$("ask").showModal()}
+let AC;function alertUser(title,text){
+  try{AC??=new AudioContext();[660,880].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.14;
+    o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.3)})}catch{}
+  if(document.hidden)window.Android?.notify(title,text)}
+
+// ---- buttons ----
+$("settings").append(icon("set",22));$("radar").append(icon("find",36));
+$("yes").onclick=()=>act(`transfer/${asking}/${$("trust").checked&&!$("trustrow").hidden?"trust":"accept"}`);
+$("no").onclick=()=>act(`transfer/${asking}/decline`);
+$("ask").oncancel=e=>e.preventDefault();
+$("all").onclick=()=>S.devices.filter(d=>d.online&&d.kind==="wifi"&&!sent.has(d.id)).forEach(d=>send(d.id));
+const openFolder=()=>window.Android?window.Android.openFolder():act("open/folder");$("folder").onclick=openFolder;
+$("gh").onclick=()=>window.Android?window.Android.openGitHub():act("open/github");
+$("pair").onclick=()=>act("open/bluetooth");$("fw").onclick=()=>act("open/firewall");
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+window.closeDialog=()=>{for(const d of [$("helpdlg"),$("setdlg")])if(d.open){d.close();return true}return false};
+$("help").onclick=()=>{if(!S)return;$("fw").textContent=S.os==="macOS"?"Open network permission":"Allow through firewall";$("btnote").textContent=S.bt.note?S.bt.note+".":"";$("helpdlg").showModal()};
+$("add").onsubmit=async e=>{e.preventDefault();try{await api("add",{addr:$("addr").value});$("addr").value="";$("helpdlg").close();toast("Device added.")}catch(x){$("helpdlg").close();toast(x.message)}};
+$("settings").onclick=()=>{if(!S)return;$("sname").value=S.name;$("sdir").value=S.dir;$("sauto").checked=S.autoAccept;
+  $("info").textContent=`${S.ips.length?"Address: "+S.ips[0]+". ":""}Toss Transfer ${S.version}`;
+  const l=Object.entries(S.trusted);$("trusted").replaceChildren(...l.map(([id,n])=>{const r=el("div","line"),b=el("button","text","Remove");b.type="button";b.onclick=()=>{r.remove();act("untrust/"+id)};
+    const s=el("span","",n+" is always accepted");s.style.flex=1;r.append(s,b);return r}));$("setdlg").showModal()};
+$("browse").onclick=async()=>{$("browse").disabled=true;try{const r=await api("open/browse");if(r?.dir)$("sdir").value=r.dir}catch(e){toast(e.message)}$("browse").disabled=false};
+$("setform").onsubmit=async e=>{e.preventDefault();$("setdlg").close();act("settings",{name:$("sname").value,dir:$("sdir").value,autoAccept:$("sauto").checked})};
+addEventListener("beforeunload",e=>{if(outbox.size)e.preventDefault()});
+navigator.locks?.request("toss-awake",()=>new Promise(()=>{}));   // stops the browser freezing a minimised window
+setPicked([]);
+const es=new EventSource("/api/events?k="+encodeURIComponent(KEY));
+es.onmessage=e=>{dead=false;S=JSON.parse(e.data);render()};
+es.onerror=()=>{dead=true;$("foot").classList.add("off");$("vis").textContent=window.Android?"Restarting":"Toss Transfer has stopped. Close this window and open it again.";$("me").textContent=""};
+setInterval(render,1000);
+</script>
+</html>

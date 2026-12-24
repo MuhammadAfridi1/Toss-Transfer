@@ -1,0 +1,3 @@
+* text=auto eol=lf
+readme/windows.txt eol=crlf
+*.png binary

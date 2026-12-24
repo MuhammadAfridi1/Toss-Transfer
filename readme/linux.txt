@@ -1,0 +1,19 @@
+TOSS TRANSFER for Linux, 64-bit
+
+START
+  Copy this folder to your computer, open a terminal in it and run:
+
+      sh install-linux.sh
+
+  Afterwards, open Toss Transfer from your applications menu.
+
+SEND FILES
+  1. Open Toss Transfer on both devices, on the same Wi-Fi or hotspot.
+  2. Choose files, or drop them into the window.
+  3. Tap a device. For a group, tap more devices or use Send to all.
+  The other person presses Accept.
+
+If a device does not appear, press "Can't see a device?" in the app.
+Received files go to Downloads/Toss.
+
+By Muhammad Saad Afridi, github.com/MuhammadAfridi1

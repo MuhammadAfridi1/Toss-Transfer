@@ -1,0 +1,4 @@
+dist/
+*.syso
+android/toss.keystore
+android/res/drawable/icon_art.png
