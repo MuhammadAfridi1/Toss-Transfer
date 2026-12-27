@@ -6,7 +6,7 @@ export CGO_ENABLED=0
 out="dist/Toss Transfer"
 mkdir -p "$out/Windows" "$out/Linux"
 go run github.com/tc-hib/go-winres@v0.3.3 simply --arch amd64 --icon web/icon.png --manifest gui \
-  --product-name "Toss Transfer" --file-description "Toss Transfer" --product-version 1.2.0.0 --file-version 1.2.0.0
+  --product-name "Toss Transfer" --file-description "Toss Transfer" --product-version 1.2.1.0 --file-version 1.2.1.0
 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o "$out/Windows/Toss Transfer.exe" . &
 p1=$!
 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o "$out/Linux/toss-linux-x64" . &

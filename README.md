@@ -12,10 +12,12 @@ No internet, account or cables needed.
 
 ### Download
 
-[![Windows](https://img.shields.io/badge/Windows-Download-1b66c9?style=for-the-badge)](https://github.com/MuhammadAfridi1/Toss-Transfer/releases/latest/download/Toss-Transfer-Windows.exe)
+[![Windows Setup](https://img.shields.io/badge/Windows-Setup-1b66c9?style=for-the-badge)](https://github.com/MuhammadAfridi1/Toss-Transfer/releases/latest/download/Toss-Transfer-Windows-Setup.exe)
 [![Android](https://img.shields.io/badge/Android-Download-1c7a4c?style=for-the-badge)](https://github.com/MuhammadAfridi1/Toss-Transfer/releases/latest/download/Toss-Transfer-Android.apk)
 [![Linux](https://img.shields.io/badge/Linux-Download-a65a12?style=for-the-badge)](https://github.com/MuhammadAfridi1/Toss-Transfer/releases/latest/download/Toss-Transfer-Linux.tar.gz)
 [![Mac](https://img.shields.io/badge/Mac-Download-6445b5?style=for-the-badge)](https://github.com/MuhammadAfridi1/Toss-Transfer/releases/latest/download/Toss-Transfer-Mac.zip)
+
+[Windows without installing](https://github.com/MuhammadAfridi1/Toss-Transfer/releases/latest/download/Toss-Transfer-Windows.exe)
 
 [Install on Windows](#windows) · [Android](#android) · [Linux](#linux) · [Mac](#mac) · [How to use it](#how-to-use-it) · [Help](#help)
 
@@ -40,10 +42,12 @@ No internet, account or cables needed.
 
 Windows 10 or 11, 64-bit.
 
-1. **[Download Toss-Transfer-Windows.exe](https://github.com/MuhammadAfridi1/Toss-Transfer/releases/latest/download/Toss-Transfer-Windows.exe)**
-2. Double-click it. There is nothing to install.
+1. **[Download Toss-Transfer-Windows-Setup.exe](https://github.com/MuhammadAfridi1/Toss-Transfer/releases/latest/download/Toss-Transfer-Windows-Setup.exe)**
+2. Double-click it and follow the steps. No administrator password is needed.
 3. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. This appears because the app is not signed by a registered publisher.
-4. If Windows asks about network access, click **Allow**.
+4. Open **Toss Transfer** from your desktop or Start menu. If Windows asks about network access, click **Allow**.
+
+**Prefer not to install?** [Download Toss-Transfer-Windows.exe](https://github.com/MuhammadAfridi1/Toss-Transfer/releases/latest/download/Toss-Transfer-Windows.exe) and double-click it. The app runs straight from that file.
 
 ### Android
 
@@ -83,8 +87,6 @@ sh Toss-Transfer-mac/install-mac.sh
 If your Mac asks about the local network, incoming connections or Downloads, choose **Allow**.
 
 The app is not registered with Apple, so the installer clears the download warning and signs the app for your Mac.
-
-> **The Mac version is new and has not been tested on a real Mac yet.** Please [report](https://github.com/MuhammadAfridi1/Toss-Transfer/issues) how it goes.
 
 ## How to use it
 
@@ -133,7 +135,7 @@ To update, download the new version and follow the same steps.
 
 | System | Remove |
 |---|---|
-| Windows | Delete the downloaded file |
+| Windows | Settings > Apps > Toss Transfer > Uninstall. If you did not install it, delete the downloaded file |
 | Android | Uninstall it like any other app |
 | Linux | `rm -r ~/.local/share/toss ~/.local/share/applications/toss.desktop` |
 | Mac | Move Toss Transfer from Applications to the Bin |
@@ -158,6 +160,7 @@ git clone https://github.com/MuhammadAfridi1/Toss-Transfer.git
 cd Toss-Transfer
 go test .            # run the tests
 sh build.sh          # Windows and Linux
+sh windows/build.sh  # Windows setup; needs Windows and Inno Setup
 sh mac/build.sh      # Mac
 sh android/build.sh  # Android; also set JAVA_HOME and ANDROID_HOME
 ```

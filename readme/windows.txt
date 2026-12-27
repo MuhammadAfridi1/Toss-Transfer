@@ -1,7 +1,14 @@
 TOSS TRANSFER for Windows 10 or 11, 64-bit
 
-START
-  Double-click "Toss Transfer.exe". Nothing is installed.
+INSTALL
+  Double-click "Toss-Transfer-Setup.exe" and follow the steps.
+  It adds Toss Transfer to your desktop and Start menu. No password is needed.
+  To remove it, open Settings > Apps.
+
+OR RUN WITHOUT INSTALLING
+  Double-click "Toss Transfer.exe".
+
+FIRST START
   If Windows shows "protected your PC", choose More info, then Run anyway.
   If it asks about network access, choose Allow.
 

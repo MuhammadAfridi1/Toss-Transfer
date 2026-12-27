@@ -24,7 +24,7 @@ import (
 	"time"
 )
 
-const version = "1.2.0"
+const version = "1.2.1"
 
 // Transfer directions, routes and states as seen by the UI.
 const (

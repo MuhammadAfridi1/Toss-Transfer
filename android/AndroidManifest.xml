@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.toss" android:versionCode="3" android:versionName="1.2.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.toss" android:versionCode="4" android:versionName="1.2.1">
   <!-- API 29 keeps direct access to Download/Toss and the network interface list. -->
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="29"/>
   <uses-permission android:name="android.permission.INTERNET"/>
